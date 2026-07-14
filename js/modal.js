@@ -33,13 +33,19 @@ const ModalCtrl = (() => {
 
   function populateDatalists() {
     fillDatalist('patientNameList', Storage.distinctValues('patientName'));
-    fillDatalist('doctorNameList', Storage.distinctValues('doctorName'));
-    fillDatalist('hospitalNameList', Storage.distinctValues('hospitalName'));
   }
 
   function fillDatalist(id, values) {
     const el = document.getElementById(id);
     el.innerHTML = values.map(v => `<option value="${Utils.escapeHtml(v)}"></option>`).join('');
+  }
+
+  function fillSelect(id, values, placeholder) {
+    const el = document.getElementById(id);
+    const current = el.value;
+    el.innerHTML = `<option value="">${placeholder}</option>` +
+      values.map(v => `<option value="${Utils.escapeHtml(v)}">${Utils.escapeHtml(v)}</option>`).join('');
+    if (values.includes(current)) el.value = current;
   }
 
   function openAppointmentModal({ date, editId } = {}) {
