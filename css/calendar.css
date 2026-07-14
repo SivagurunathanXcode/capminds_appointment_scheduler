@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Calendar view (toolbar, weekday header, month grid, appointment chips)
-   ========================================================================== */
+/* Calendar Toolbar used to change months */
 
 .calendar-toolbar {
   display: flex;
@@ -63,6 +61,8 @@
   color: var(--text-muted);
 }
 
+/* Calendar title */
+
 .calendar-subtitle {
   height: 42px;
   display: flex;
@@ -79,6 +79,8 @@
 .calendar-subtitle:empty::before {
   content: "\00a0";
 }
+
+/* Calendar grid */
 
 .calendar-weekdays {
   display: grid;
@@ -148,7 +150,7 @@
   overflow: hidden;
 }
 
-/* ---------- Appointment chip ---------- */
+/* Appointment note chip */
 
 .event-chip {
   background: var(--green-chip-bg);

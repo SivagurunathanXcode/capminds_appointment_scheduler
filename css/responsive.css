@@ -1,24 +1,19 @@
-/* ==========================================================================
-   Responsive breakpoints
-   Written mobile-first-in-spirit but as max-width overrides on top of the
-   desktop-default styles above, from the widest breakpoint down to the
-   narrowest so each tier only overrides what actually needs to change.
-   ========================================================================== */
+/*  Laptop / small desktop */
 
-/* ---------- Laptop / small desktop ---------- */
 @media (max-width: 1180px) {
   .appointment-table {
     min-width: 680px;
   }
 }
 
-/* ---------- Tablet ---------- */
+/* Tablet  */
 @media (max-width: 860px) {
   .main-content {
     padding: 16px;
   }
 
-  /* Dashboard: filters stack instead of forcing a single crowded row */
+  /* stacking dashboard filters on changing display size */
+
   .dashboard-filters {
     flex-direction: column;
     align-items: stretch;
@@ -33,7 +28,8 @@
     display: none;
   }
 
-  /* Modal: two-column field rows collapse to one column */
+  /* stacking modal fields on changing display size */
+
   .form-row {
     grid-template-columns: 1fr;
   }
@@ -41,7 +37,8 @@
     margin-left: 0;
   }
 
-  /* Calendar: toolbar controls wrap onto their own rows */
+  /* toolbar controls wrap onto their own rows */
+
   .calendar-toolbar {
     flex-direction: column;
     align-items: stretch;
@@ -60,7 +57,7 @@
   }
 }
 
-/* ---------- Mobile ---------- */
+/*  Mobile */
 @media (max-width: 600px) {
   /* Header: keep the logo and button from colliding on narrow screens */
   .app-logo__image {
@@ -70,8 +67,8 @@
     display: none;
   }
 
-  /* Sidebar: collapse toggle stays put, but its wide/expanded state
-     would eat most of a phone screen, so mobile always starts collapsed */
+  /*Mobile sidebar*/
+
   .sidebar {
     width: 60px;
   }
@@ -83,7 +80,8 @@
     padding: 9px 0;
   }
 
-  /* Calendar: tighter grid so a full week still fits on screen */
+  /* mobile Calendar*/
+
   .date-display {
     min-width: 0;
     font-size: 13px;
@@ -112,7 +110,7 @@
     display: none;
   }
 
-  /* Dashboard */
+  /* Mobile Dashboard */
   .dashboard-title {
     font-size: 20px;
     padding-left: 16px;
@@ -121,7 +119,7 @@
     padding: 14px;
   }
 
-  /* Modal */
+  /* Mobile Modal */
   .modal-overlay {
     padding-top: 24px;
     align-items: flex-start;
@@ -131,7 +129,7 @@
   }
 }
 
-/* ---------- Small mobile ---------- */
+/* Small mobile */
 @media (max-width: 400px) {
   .app-logo__image {
     width: 108px;

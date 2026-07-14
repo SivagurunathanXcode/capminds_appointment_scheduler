@@ -1,7 +1,5 @@
-/**
- * App entry point. Wires up the sidebar navigation (Calendar / Dashboard
- * tabs) and the collapse toggle, then triggers the first render.
- */
+//App entrypoint
+
 (function () {
   const sidebar = document.getElementById('sidebar');
   const sidebarToggle = document.getElementById('sidebarToggle');

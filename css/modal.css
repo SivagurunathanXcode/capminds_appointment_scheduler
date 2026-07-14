@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Modals: Schedule Appointment form, per-day details list,
-   delete confirmation, and add-note dialog.
-   ========================================================================== */
+/* Modals: Schedule Appointment form, per-day details list,delete confirmation, and add-note dialog */
 
 .modal-overlay {
   display: none;
@@ -34,7 +31,7 @@
   font-family: var(--font-modal);
 }
 
-/* ---------- Header ---------- */
+/*  Header */
 
 .modal__header {
   display: flex;
@@ -71,7 +68,7 @@
   color: var(--ink);
 }
 
-/* ---------- Body ---------- */
+/*  Body  */
 
 .modal__body {
   padding: 22px 24px;
@@ -119,6 +116,8 @@
   margin-left: 36px;
 }
 
+/*  Form fields  */
+
 .form-group input[type="text"],
 .form-group input[type="date"],
 .form-group input[type="time"],
@@ -147,7 +146,8 @@
   opacity: 1;
 }
 
-/* icon + input box sit side by side, icon fully outside the bordered box */
+/* icon and input box positioning */
+
 .field-with-icon {
   display: flex;
   align-items: center;
@@ -171,11 +171,8 @@
   appearance: none;
   padding-right: 26px;
 }
-/* Date & Time fields: the visible box, border and text are owned by
-   .field-box--datetime and the .field-placeholder label inside it. The
-   native <input type="date"/"time"> is stretched over the top as a fully
-   invisible (opacity: 0) click/type surface, so none of the browser's own
-   "dd-mm-yyyy" / "--:--" placeholder text can ever show through. */
+/* Masking browser's default placeholder for date and time input */
+
 .field-box--datetime {
   position: relative;
   height: 36px;
@@ -233,9 +230,7 @@
   opacity: 0.75;
 }
 
-/* Inputs linked to a <datalist> (Patient/Doctor/Hospital name) get a native
-   dropdown-arrow affordance in Chrome/Edge/Safari on hover/focus. We already
-   render our own chevron icon, so the native one is suppressed here. */
+/* Masking browser's dropdown arrow with  */
 .field-box input[list]::-webkit-calendar-picker-indicator {
   display: none !important;
   -webkit-appearance: none;
@@ -263,7 +258,7 @@
   box-shadow: 0 0 0 3px rgba(var(--red-rgb), 0.14);
 }
 
-/* ---------- Footer ---------- */
+/*  Footer  */
 
 .modal__footer {
   display: flex;
@@ -301,7 +296,7 @@
   color: var(--surface);
 }
 
-/* ---------- Details modal (per-day list) ---------- */
+/*  Details modal (per-day list) */
 
 .modal__body--list {
   display: flex;
@@ -346,7 +341,7 @@
   color: var(--red);
 }
 
-/* ---------- Confirm delete dialog ---------- */
+/*  Confirm delete dialog  */
 
 .modal--confirm {
   max-width: 400px;

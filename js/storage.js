@@ -1,7 +1,4 @@
-/**
- * Storage module. Wraps localStorage. Starts completely empty —
- * no demo/seed appointments are ever inserted.
- */
+// Storage module
 const Storage = (() => {
   const KEY = 'capminds_appointments';
 

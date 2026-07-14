@@ -1,3 +1,5 @@
+// Modal module
+
 const ModalCtrl = (() => {
   const appointmentOverlay = document.getElementById('appointmentModalOverlay');
   const detailsOverlay = document.getElementById('detailsModalOverlay');
@@ -13,8 +15,7 @@ const ModalCtrl = (() => {
   const datePlaceholder = document.getElementById('appointmentDatePlaceholder');
   const timePlaceholder = document.getElementById('appointmentTimePlaceholder');
 
-  /** Shows the picked date/time in the label span, or the default
-   *  "Select Date" / "Select Time" text when the field is still empty. */
+  // Input field data
   function syncDateTimeDisplay() {
     datePlaceholder.textContent = dateInput.value
       ? Utils.formatDateReadable(dateInput.value)
@@ -175,7 +176,7 @@ const ModalCtrl = (() => {
     document.dispatchEvent(new CustomEvent('appointments:changed'));
   }
 
-  // ---------- Details (per-day) modal ----------
+  //  Details (per-day) modal 
   function openDetailsModal(iso) {
     prefilledDate = iso;
     const list = document.getElementById('detailsModalList');
@@ -223,7 +224,7 @@ const ModalCtrl = (() => {
     detailsOverlay.classList.remove('is-open');
   }
 
-  // ---------- Confirm delete ----------
+  //  Confirm delete 
   function openConfirmDelete(id, onDeletedRefresh) {
     confirmDeleteId = id;
     confirmOverlay.classList.add('is-open');
@@ -246,7 +247,7 @@ const ModalCtrl = (() => {
   });
   document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmDelete);
 
-  // ---------- Add note ----------
+  //  Add note 
   const noteOverlay = document.getElementById('noteModalOverlay');
   const noteText = document.getElementById('noteText');
   let noteApptId = null;
@@ -281,7 +282,7 @@ const ModalCtrl = (() => {
   dateInput.addEventListener('input', syncDateTimeDisplay);
   timeInput.addEventListener('input', syncDateTimeDisplay);
 
-  // ---------- wiring ----------
+  //  wiring 
   document.getElementById('bookAppointmentBtn').addEventListener('click', () => openAppointmentModal());
   document.getElementById('closeAppointmentModalBtn').addEventListener('click', closeAppointmentModal);
   document.getElementById('cancelAppointmentBtn').addEventListener('click', closeAppointmentModal);

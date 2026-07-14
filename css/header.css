@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Header (logo + Book Appointment button)
-   ========================================================================== */
+/* Header (logo + Book Appointment button) */
 
 .app-header {
   height: var(--header-height);
@@ -12,8 +10,7 @@
   padding: 0 24px;
 }
 
-/* Logo sits absolutely on the left so the button can stay perfectly
-   centered in the header regardless of logo width. */
+/* Capminds logo positioning */
 .app-header__left {
   position: absolute;
   left: 24px;
@@ -34,6 +31,8 @@
   display: block;
   object-fit: contain;
 }
+
+/* Book Appointment button positioning */
 
 .app-header__right {
   position: absolute;

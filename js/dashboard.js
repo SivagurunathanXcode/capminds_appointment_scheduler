@@ -1,9 +1,4 @@
-/**
- * Dashboard module. Renders the "Practice Dashboard" appointment table,
- * applying whatever patient/doctor search text and date-range filter the
- * user has entered. Shares its filter state with the Calendar via
- * getFilters() so both views always show the same appointments.
- */
+// Dashboard Module
 const Dashboard = (() => {
   const tbody = document.getElementById('dashboardTableBody');
   const searchPatient = document.getElementById('searchPatient');
@@ -15,7 +10,7 @@ const Dashboard = (() => {
 
   let currentFilters = { patient: '', doctor: '', from: '', to: '' };
 
-  // ---------- filtering ----------
+  //   filtering   
 
   function readFiltersFromInputs() {
     currentFilters = {
@@ -34,7 +29,7 @@ const Dashboard = (() => {
       .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   }
 
-  // ---------- rendering ----------
+  //  rendering 
 
   function buildRow(appt) {
     return `
@@ -58,7 +53,7 @@ const Dashboard = (() => {
       </tr>`;
   }
 
-  /** A blank filler row, used to keep the table a consistent height. */
+  // Filler rows
   function buildBlankRow() {
     return `<tr>${'<td>&nbsp;</td>'.repeat(7)}</tr>`;
   }
@@ -80,7 +75,7 @@ const Dashboard = (() => {
     });
   }
 
-  // ---------- wiring ----------
+  //  wiring 
 
   function refreshBothViews() {
     render();

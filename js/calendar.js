@@ -1,9 +1,4 @@
-/**
- * Calendar module. Renders the monthly grid, keeps it in sync with
- * whatever the Dashboard's search/date filters currently are, and wires
- * up month navigation plus per-appointment edit/delete/note actions on
- * each chip.
- */
+//Calendar module
 const Calendar = (() => {
   const grid = document.getElementById('calendarGrid');
   const weekdaysEl = document.getElementById('calendarWeekdays');
@@ -14,17 +9,15 @@ const Calendar = (() => {
   let viewYear = today.getFullYear();
   let viewMonth = today.getMonth();
 
-  // ---------- weekday header ----------
+  // -weekday header  
 
   function renderWeekdays() {
     weekdaysEl.innerHTML = Utils.WEEKDAYS.map(w => `<div>${w}</div>`).join('');
   }
 
-  // ---------- month grid ----------
+  //  month grid 
 
-  /** Builds the list of cells for the visible month, including the
-   *  leading/trailing days from the previous/next month needed to
-   *  complete full weeks. */
+ 
   function buildCells() {
     const firstOfMonth = new Date(viewYear, viewMonth, 1);
     const startDay = firstOfMonth.getDay();
@@ -41,12 +34,12 @@ const Calendar = (() => {
       cells.push({ day: d, month: m, year: y, otherMonth: true });
     }
 
-    // days in the current month
+    // days in  current month
     for (let d = 1; d <= daysInMonth; d++) {
       cells.push({ day: d, month: viewMonth, year: viewYear, otherMonth: false });
     }
 
-    // trailing days to complete the final week row (grid is always a multiple of 7)
+    // trailing days to complete the final week row 
     let next = 1;
     while (cells.length % 7 !== 0) {
       const m = viewMonth === 11 ? 0 : viewMonth + 1;
@@ -58,7 +51,7 @@ const Calendar = (() => {
     return cells;
   }
 
-  /** Builds one appointment chip, including its edit/delete/note actions. */
+  //Appointment chip
   function buildChip(appt) {
     const chip = document.createElement('div');
     chip.className = 'event-chip';
@@ -157,7 +150,7 @@ const Calendar = (() => {
     buildCells().forEach(cell => grid.appendChild(buildDayCell(cell)));
   }
 
-  // ---------- month navigation ----------
+  //  month navigation 
 
   function prevMonth() {
     viewMonth--;
@@ -177,7 +170,7 @@ const Calendar = (() => {
     render();
   }
 
-  // ---------- wiring ----------
+  //  wiring 
 
   document.getElementById('prevMonthBtn').addEventListener('click', prevMonth);
   document.getElementById('nextMonthBtn').addEventListener('click', nextMonth);

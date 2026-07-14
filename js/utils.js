@@ -1,15 +1,10 @@
-/**
- * Utils module. Small, framework-free helper functions shared by every
- * other module: date/time formatting, id generation, HTML escaping,
- * toast notifications, and the search/date-range filter check used by
- * both the Calendar and the Dashboard.
- */
+// Utility module
 const Utils = (() => {
   const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December'];
   const WEEKDAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 
-  // ---------- id & date helpers ----------
+  //  id & date helpers 
 
   function uid() {
     return 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -23,7 +18,7 @@ const Utils = (() => {
     return `${y}-${pad(m + 1)}-${pad(d)}`;
   }
 
-  // ---------- formatting helpers ----------
+  //  formatting helpers 
 
   function formatTime12(hhmm) {
     if (!hhmm) return '';
@@ -34,7 +29,7 @@ const Utils = (() => {
     return `${h12}:${pad(m)} ${period}`;
   }
 
-  /** Renders a 15-minute appointment slot as "12:00 AM - 12:15 AM". */
+  // Time range function
   function formatTimeRange(hhmm) {
     if (!hhmm) return '';
     const [hour, minute] = hhmm.split(':').map(Number);
@@ -67,13 +62,7 @@ const Utils = (() => {
     }[c]));
   }
 
-  // ---------- shared search / date-range filter ----------
-
-  /**
-   * Checks a single appointment against the current patient/doctor search
-   * text and date-range filter. Used identically by Calendar and Dashboard
-   * so both views always agree on which appointments are visible.
-   */
+  // Dashboard data filtering function
   function matchesFilters(appt, filters) {
     if (filters.patient && !appt.patientName.toLowerCase().includes(filters.patient)) return false;
     if (filters.doctor && !appt.doctorName.toLowerCase().includes(filters.doctor)) return false;
@@ -82,7 +71,7 @@ const Utils = (() => {
     return true;
   }
 
-  // ---------- toast notifications ----------
+  //  toast notifications 
 
   function showToast(message, isError = false) {
     const container = document.getElementById('toastContainer');

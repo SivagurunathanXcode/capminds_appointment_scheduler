@@ -1,6 +1,4 @@
-/* ==========================================================================
-   App shell layout (header + sidebar + main content)
-   ========================================================================== */
+/* App shell layout (header + sidebar + main content) */
 
 .app-shell {
   display: flex;
