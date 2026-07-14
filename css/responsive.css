@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Responsive breakpoints
+   Written mobile-first-in-spirit but as max-width overrides on top of the
+   desktop-default styles above, from the widest breakpoint down to the
+   narrowest so each tier only overrides what actually needs to change.
+   ========================================================================== */
+
+/* ---------- Laptop / small desktop ---------- */
+@media (max-width: 1180px) {
+  .appointment-table {
+    min-width: 680px;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 860px) {
+  .main-content {
+    padding: 16px;
+  }
+
+  /* Dashboard: filters stack instead of forcing a single crowded row */
+  .dashboard-filters {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    padding: 14px 16px;
+  }
+  .field--search input {
+    min-width: 0;
+    width: 100%;
+  }
+  .date-sep {
+    display: none;
+  }
+
+  /* Modal: two-column field rows collapse to one column */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .form-group--reason {
+    margin-left: 0;
+  }
+
+  /* Calendar: toolbar controls wrap onto their own rows */
+  .calendar-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .calendar-toolbar__nav {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .calendar-toolbar__actions {
+    justify-content: space-between;
+    padding-left: 0;
+  }
+  .calendar-cell {
+    min-height: 84px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  /* Header: keep the logo and button from colliding on narrow screens */
+  .app-logo__image {
+    width: 130px;
+  }
+  .app-header__right .btn span {
+    display: none;
+  }
+
+  /* Sidebar: collapse toggle stays put, but its wide/expanded state
+     would eat most of a phone screen, so mobile always starts collapsed */
+  .sidebar {
+    width: 60px;
+  }
+  .sidebar__label {
+    display: none;
+  }
+  .sidebar__link {
+    justify-content: center;
+    padding: 9px 0;
+  }
+
+  /* Calendar: tighter grid so a full week still fits on screen */
+  .date-display {
+    min-width: 0;
+    font-size: 13px;
+  }
+  .calendar-cell {
+    min-height: 68px;
+    padding: 6px 4px;
+    gap: 4px;
+  }
+  .calendar-cell__date {
+    font-size: 12px;
+  }
+  .event-chip {
+    padding: 3px 4px;
+    min-height: 34px;
+  }
+  .event-chip__label {
+    font-size: 9px;
+    gap: 4px;
+  }
+  .event-chip__icon {
+    width: 12px;
+    height: 12px;
+  }
+  .event-chip__status {
+    display: none;
+  }
+
+  /* Dashboard */
+  .dashboard-title {
+    font-size: 20px;
+    padding-left: 16px;
+  }
+  .table-card {
+    padding: 14px;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    padding-top: 24px;
+    align-items: flex-start;
+  }
+  .modal {
+    max-height: 94vh;
+  }
+}
+
+/* ---------- Small mobile ---------- */
+@media (max-width: 400px) {
+  .app-logo__image {
+    width: 108px;
+  }
+  .calendar-cell {
+    min-height: 56px;
+  }
+  .event-chip__label {
+    font-size: 8.5px;
+  }
+}

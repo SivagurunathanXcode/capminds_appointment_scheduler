@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Header (logo + Book Appointment button)
+   ========================================================================== */
+
+.app-header {
+  height: var(--header-height);
+  background: var(--surface);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 0 24px;
+}
+
+/* Logo sits absolutely on the left so the button can stay perfectly
+   centered in the header regardless of logo width. */
+.app-header__left {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.app-logo {
+  display: flex;
+  align-items: center;
+}
+
+.app-logo__image {
+  width: 170px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.app-header__right {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+}

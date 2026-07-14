@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Global design tokens
+   Every color, radius and shadow used more than once in the app is
+   defined once here and reused everywhere else via var(...).
+   ========================================================================== */
+
+:root {
+  /* ---- Layout ---- */
+  --header-height: 65px;
+
+  /* ---- Surfaces ---- */
+  --bg: #eef1f4;          /* page background */
+  --surface: #ffffff;      /* cards, header, modals, inputs */
+  --surface-alt: #f6f8fa;  /* subtle alt surface: table head, filter bar, hover */
+  --surface-hover: #e4e8ec; /* sidebar link hover background */
+
+  /* ---- Borders ---- */
+  --border: #e1e5ea;
+  --border-strong: #c7ced7;
+
+  /* ---- Text ---- */
+  --text: rgba(0, 0, 0, 1);
+  --text-muted: rgba(107, 114, 128, 1);
+  --text-faint: rgba(154, 161, 171, 1);
+  --text-secondary: #4b5259;
+
+  --ink: #2e2e2e;           /* dark neutral used across the modal + chips */
+  --ink-rgb: 46, 46, 46;    /* same color, split out for use inside rgba() */
+  --charcoal: #24292f;      /* near-black used for the toast + sidebar toggle */
+
+  /* ---- Brand blue ---- */
+  --blue: rgba(44, 123, 229, 1);
+  --blue-dark: #2f61a2;
+
+  /* ---- Status: green (appointment / arrived chip) ---- */
+  --green-chip-bg: #70c979;
+  --green-chip-border: #138808;
+
+  /* ---- Status: red (delete / danger) ---- */
+  --red: #e0524a;
+  --red-rgb: 224, 82, 74;
+  --red-dark: #c8382f;
+  --red-light: #fdeceb;
+
+  /* ---- Overlay & shadows ---- */
+  --overlay: rgba(30, 34, 40, 0.45);
+  --shadow-modal: 0 20px 50px rgba(20, 25, 35, 0.22);
+  --shadow-toast: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+  /* ---- Radius ---- */
+  --radius-md: 4px;
+  --radius-lg: 10px;
+
+  /* ---- Typography ---- */
+  --font: 'Inter', sans-serif;
+  --font-modal: 'Open Sans', sans-serif;
+}
+
+/* ==========================================================================
+   Reset & base element styles
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--blue);
+  color: var(--surface);
+}
+.btn--primary:hover {
+  background: var(--blue-dark);
+}
+
+.btn--outline {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0 12px var(--border-strong);
+}
+.btn--outline:hover {
+  background: var(--border-strong);
+}
+
+.btn--danger {
+  background: var(--red);
+  color: var(--surface);
+}
+.btn--danger:hover {
+  background: var(--red-dark);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 0 12px var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+}
+.icon-btn:hover {
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   Toast notifications
+   ========================================================================== */
+
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+}
+
+.toast {
+  background: var(--charcoal);
+  color: var(--surface);
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-toast);
+  animation: toast-in 0.18s ease;
+}
+.toast--error {
+  background: var(--red-dark);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

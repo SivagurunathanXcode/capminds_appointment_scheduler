@@ -1,0 +1,27 @@
+/* ==========================================================================
+   App shell layout (header + sidebar + main content)
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 20px 32px;
+  border-top: 1.5px solid var(--border-strong);
+}
+
+.view {
+  display: none;
+  box-shadow: 0 0 12px var(--border-strong);
+}
+.view.is-active {
+  display: block;
+}
+
+.sidebar-backdrop {
+  display: none;
+}

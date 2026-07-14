@@ -1,0 +1,376 @@
+/* ==========================================================================
+   Modals: Schedule Appointment form, per-day details list,
+   delete confirmation, and add-note dialog.
+   ========================================================================== */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 90px;
+  z-index: 500;
+}
+.modal-overlay.is-open {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 640px;
+  box-shadow: var(--shadow-modal);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal--appointment {
+  max-width: 580px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-modal);
+}
+
+/* ---------- Header ---------- */
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.modal--appointment .modal__header {
+  padding: 13px 17px;
+  border-bottom: none;
+}
+
+.modal__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+.modal--appointment .modal__title {
+  font-family: var(--font-modal);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.modal__close {
+  color: var(--text-muted);
+  padding: 4px;
+}
+.modal__close:hover {
+  color: var(--text);
+}
+.modal--appointment .modal__close {
+  color: var(--ink);
+}
+
+/* ---------- Body ---------- */
+
+.modal__body {
+  padding: 22px 24px;
+  overflow-y: auto;
+}
+.modal--appointment .modal__body {
+  padding: 0 17px 17px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.modal--appointment .form-group label {
+  font-family: var(--font-modal);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  color: var(--ink);
+}
+
+.form-group textarea {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  width: 100%;
+  resize: vertical;
+  font-family: inherit;
+}
+.form-group--reason {
+  margin-left: 36px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="time"],
+.form-group select,
+.form-group textarea {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  background: var(--surface);
+  width: 100%;
+}
+.modal--appointment .form-group input[type="text"],
+.modal--appointment .form-group select {
+  height: 36px;
+  border: 1px solid rgba(var(--ink-rgb), 0.25);
+  border-radius: var(--radius-md);
+  padding: 0 11px;
+  font-family: var(--font-modal);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  color: var(--ink);
+}
+.modal--appointment .form-group input::placeholder {
+  color: var(--ink);
+  opacity: 1;
+}
+
+/* icon + input box sit side by side, icon fully outside the bordered box */
+.field-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.field-box {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.form-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.field-box select {
+  width: 100%;
+  appearance: none;
+  padding-right: 26px;
+}
+/* Date & Time fields: the visible box, border and text are owned by
+   .field-box--datetime and the .field-placeholder label inside it. The
+   native <input type="date"/"time"> is stretched over the top as a fully
+   invisible (opacity: 0) click/type surface, so none of the browser's own
+   "dd-mm-yyyy" / "--:--" placeholder text can ever show through. */
+.field-box--datetime {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(var(--ink-rgb), 0.25);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 0 11px;
+  cursor: pointer;
+}
+.field-box--datetime:focus-within {
+  border-color: var(--blue);
+}
+.field-box--datetime input[type="date"],
+.field-box--datetime input[type="time"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  cursor: pointer;
+}
+.field-box--datetime .field-placeholder {
+  font-family: var(--font-modal);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.field-box input[type="date"]::-webkit-calendar-picker-indicator,
+.field-box input[type="time"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.form-chevron {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+/* Inputs linked to a <datalist> (Patient/Doctor/Hospital name) get a native
+   dropdown-arrow affordance in Chrome/Edge/Safari on hover/focus. We already
+   render our own chevron icon, so the native one is suppressed here. */
+.field-box input[list]::-webkit-calendar-picker-indicator {
+  display: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-error {
+  font-size: 12px;
+  color: var(--red);
+  min-height: 14px;
+}
+
+.field-box.has-error input,
+.field-box.has-error select,
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
+  border-color: var(--red) !important;
+}
+.field-box.has-error.field-box--datetime {
+  border-color: var(--red) !important;
+}
+.field-box.has-error input:focus,
+.field-box.has-error select:focus {
+  box-shadow: 0 0 0 3px rgba(var(--red-rgb), 0.14);
+}
+
+/* ---------- Footer ---------- */
+
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+.modal__footer--center {
+  justify-content: center;
+}
+.modal--appointment .modal__footer {
+  padding: 15px 17px 16px;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.25);
+}
+.modal--appointment .modal__footer .btn {
+  min-width: 81px;
+  height: 32px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-modal);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+}
+.modal--appointment .btn--outline {
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  background: var(--surface);
+  box-shadow: none;
+}
+.modal--appointment .btn--primary {
+  background: var(--blue);
+  color: var(--surface);
+}
+
+/* ---------- Details modal (per-day list) ---------- */
+
+.modal__body--list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.details-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 12px 0;
+}
+.detail-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.detail-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.detail-item__name {
+  font-weight: 700;
+}
+.detail-item__meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.detail-item__actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.detail-item__actions button {
+  color: var(--blue);
+}
+.detail-item__actions .delete-btn {
+  color: var(--red);
+}
+
+/* ---------- Confirm delete dialog ---------- */
+
+.modal--confirm {
+  max-width: 400px;
+}
+.modal__body--confirm {
+  text-align: center;
+  padding: 30px 24px 6px;
+}
+.modal__confirm-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--red-light);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+.modal__body--confirm h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.modal__body--confirm p {
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
